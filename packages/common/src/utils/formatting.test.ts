@@ -660,6 +660,49 @@ describe('Formatting', () => {
                     }),
                 ).toEqual('100,000,000');
             });
+
+            test('when round is negative number and value is negative it rounds to the same magnitude', () => {
+                const number = -123456789.12345;
+
+                expect(
+                    formatNumberValue(number, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -1,
+                    }),
+                ).toEqual('-123,456,790');
+                expect(
+                    formatNumberValue(number, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -2,
+                    }),
+                ).toEqual('-123,456,800');
+                expect(
+                    formatNumberValue(number, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -3,
+                    }),
+                ).toEqual('-123,457,000');
+                expect(
+                    formatNumberValue(number, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -99,
+                    }),
+                ).toEqual('-100,000,000');
+
+                // small negative values round to the requested magnitude too
+                expect(
+                    formatNumberValue(-55, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -1,
+                    }),
+                ).toEqual('-60');
+                expect(
+                    formatNumberValue(-1250, {
+                        type: CustomFormatType.DEFAULT,
+                        round: -2,
+                    }),
+                ).toEqual('-1,300');
+            });
         });
 
         test('applyCustomFormat should return the right format and round', () => {

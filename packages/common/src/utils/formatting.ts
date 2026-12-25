@@ -444,7 +444,7 @@ function getFormatNumberOptions(value: number, format?: CustomFormat) {
     if (round < 0) {
         return {
             maximumSignificantDigits: Math.max(
-                Math.floor(value).toString().length + round,
+                Math.floor(Math.abs(value)).toString().length + round,
                 1,
             ),
             maximumFractionDigits: 0,
